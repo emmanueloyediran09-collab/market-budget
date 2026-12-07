@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f6f7f1">
+    <meta name="description" content="A simple, thoughtful way to keep your market spending on track.">
+    <title>Market Day | Budget Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body onload="displayitem()">
+    <header class="topbar">
+        <a class="brand" href="#home" aria-label="Market Day home">
+            <span class="brand-mark" aria-hidden="true">m</span>
+            <span>market<span class="brand-light">day</span></span>
+        </a>
+        <div class="topbar-note"><span class="status-dot"></span> YOUR WEEKLY SHOP, IN CHECK</div>
+        <span class="topbar-tag">BUDGET NOTES <span aria-hidden="true">✳</span></span>
+    </header>
+
+    <main class="page" id="home">
+        <section class="intro" aria-labelledby="page-title">
+            <p class="eyebrow"><span class="eyebrow-line"></span> A LITTLE MORE INTENTIONAL</p>
+            <h1 id="page-title">Good food.<br><span>Clear head.</span></h1>
+            <p class="intro-copy">Make your market money go further. Set a budget, add what you pick up, and keep the total in view.</p>
+
+            <figure class="market-photo">
+                <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1200&q=85" alt="Fresh produce arranged at a neighborhood market">
+                <figcaption><span class="photo-caption-mark" aria-hidden="true">✳</span><span>THE GOOD STUFF, WITHOUT THE GUESSWORK</span></figcaption>
+            </figure>
+            <p class="small-note"><span aria-hidden="true">↗</span> A simple tool for your next market run.</p>
+        </section>
+
+        <section class="tracker" aria-label="Market budget tracker">
+            <div class="tracker-heading">
+                <div>
+                    <p class="eyebrow tracker-eyebrow">YOUR MARKET MONEY</p>
+                    <h2>Shop with a plan</h2>
+                </div>
+                <span class="basket-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="m4 9 2 11h12l2-11H4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 9 3-6 3 6M9 12v5m6-5v5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+            </div>
+
+            <div class="budget-section">
+                <label for="inputBudget">Set your spending limit</label>
+                <div class="input-row budget-row">
+                    <span class="currency-prefix" aria-hidden="true">₦</span>
+                    <input type="number" id="inputBudget" min="1" inputmode="decimal" placeholder="e.g. 25,000" aria-label="Budget amount in naira">
+                    <button class="button button-dark" type="button" onclick="input()">Set budget <span aria-hidden="true">↗</span></button>
+                </div>
+                <p class="field-hint">Pick a number that feels comfortable for you.</p>
+            </div>
+
+            <div class="balance-panel">
+                <div class="balance-topline"><span>LEFT TO SPEND</span><span class="balance-spark" aria-hidden="true">✳</span></div>
+                <div class="balance-value" id="display"><span class="balance-placeholder">Your balance will show here</span></div>
+                <div class="balance-foot"><span class="balance-dot"></span> Keep an eye on the little things.</div>
+                <span class="balance-decoration" aria-hidden="true">₦</span>
+            </div>
+
+            <div class="add-section">
+                <div class="section-title-row">
+                    <div>
+                        <p class="eyebrow tracker-eyebrow">AS YOU GO</p>
+                        <h3>Add to your basket</h3>
+                    </div>
+                    <span class="step-label">01 <span>/</span> 02</span>
+                </div>
+                <label for="items">What did you pick up?</label>
+                <input type="text" id="items" placeholder="e.g. tomatoes, rice, apples" autocomplete="off">
+                <label for="amount" class="amount-label">How much did it cost?</label>
+                <div class="input-row">
+                    <span class="currency-prefix" aria-hidden="true">₦</span>
+                    <input type="number" id="amount" min="1" inputmode="decimal" placeholder="Amount">
+                    <button class="button button-accent" type="button" onclick="add()"><span class="plus-icon" aria-hidden="true">+</span> Add item</button>
+                </div>
+            </div>
+
+            <div class="list-section">
+                <div class="list-heading">
+                    <h3>Your list</h3>
+                    <span class="list-caption">FRESH PICKS</span>
+                </div>
+                <div id="show" class="shopping-list" aria-live="polite"></div>
+            </div>
+            <p class="tracker-footer"><span aria-hidden="true">✳</span> Small choices add up. You’ve got this.</p>
+        </section>
+    </main>
+
+    <footer class="site-footer"><span>MARKET DAY</span><span>MADE FOR THE WAY YOU SHOP <span aria-hidden="true">·</span> 2026</span></footer>
+    <script src="script.js"></script>
+</body>
+</html>
